@@ -1,0 +1,707 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Universe ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff7f3;
+  color: #755c59;
+  font-family: 'Quicksand', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+#decoration-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 50;
+}
+
+.floating-decoration {
+  position: absolute;
+  bottom: -50px;
+  opacity: 0;
+  animation: floatUp linear forwards;
+  user-select: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(.5);
+    opacity: 0;
+  }
+  15% { opacity: .9; }
+  80% { opacity: .8; }
+  100% {
+    transform: translateY(-110vh) rotate(360deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.petal {
+  position: absolute;
+  top: -40px;
+  animation: falling linear forwards;
+}
+
+@keyframes falling {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% { opacity: .8; }
+  100% {
+    transform: translateY(110vh) translateX(100px) rotate(500deg);
+    opacity: 0;
+  }
+}
+
+.corner-flower {
+  position: fixed;
+  font-size: 45px;
+  opacity: .55;
+  pointer-events: none;
+  z-index: 4;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+
+.corner-left {
+  left: 12px;
+  bottom: 12px;
+}
+
+.corner-right {
+  right: 12px;
+  top: 12px;
+}
+
+@keyframes sway {
+  from { transform: rotate(-15deg); }
+  to { transform: rotate(15deg); }
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  background:
+    radial-gradient(circle at 15% 20%, #f9dedb 0, transparent 30%),
+    radial-gradient(circle at 85% 80%, #f7d9d4 0, transparent 30%),
+    #fff7f3;
+}
+
+.small {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #b88e89;
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(45px, 9vw, 85px);
+  font-weight: normal;
+  margin: 20px 0;
+  color: #a96e70;
+}
+
+.hero p {
+  max-width: 350px;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.heart {
+  font-size: 45px;
+  margin: 20px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+.main-btn {
+  margin-top: 30px;
+  padding: 14px 30px;
+  border-radius: 30px;
+  color: white;
+  background: #c58d8b;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  background: #a96e70;
+  transform: translateY(-3px);
+}
+
+/* SECTIONS */
+
+section {
+  padding: 90px 20px;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 38px;
+  color: #a96e70;
+  margin: 15px 0;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #b18d87;
+  margin-bottom: 35px;
+}
+
+/* LETTER */
+
+.letter {
+  background: #fffdfb;
+  max-width: 570px;
+  margin: auto;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 35px #d8b9b333;
+  text-align: left;
+  line-height: 2;
+  font-size: 14px;
+  border: 1px solid #f5e3df;
+}
+
+.letter h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 27px;
+  color: #ad7775;
+  margin-bottom: 20px;
+}
+
+.signature {
+  margin-top: 25px;
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: #ad7775;
+}
+
+/* GAME */
+
+.game-section {
+  background: #f9eae6;
+}
+
+.game-box {
+  max-width: 500px;
+  margin: auto;
+  padding: 30px 20px;
+  border-radius: 20px;
+  background: #fffaf7;
+  box-shadow: 0 10px 30px #c58d8b22;
+}
+
+.score {
+  font-weight: 700;
+  margin: 15px;
+  color: #ad7775;
+}
+
+.play-area {
+  height: 230px;
+  position: relative;
+  background: #fcefeb;
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.love {
+  position: absolute;
+  font-size: 30px;
+  cursor: pointer;
+  animation: float 2s infinite ease-in-out;
+  user-select: none;
+  z-index: 2;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px) rotate(10deg); }
+}
+
+.secret {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  background: #f9e8e4;
+  border-radius: 12px;
+  line-height: 1.8;
+  animation: appear .7s;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MUSIC */
+
+.music-section {
+  background: #fff7f3;
+}
+
+.music-card {
+  max-width: 400px;
+  margin: auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 30px #d8b9b333;
+}
+
+.music-icon {
+  font-size: 65px;
+  margin: 15px;
+  animation: heartbeat 2s infinite;
+}
+
+.music-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 25px;
+  color: #a96e70;
+}
+
+.music-card p {
+  font-size: 12px;
+  margin: 8px 0 20px;
+}
+
+.music-card iframe {
+  width: 100%;
+  height: 152px;
+  border: none;
+  border-radius: 12px;
+}
+
+/* FOOTER */
+
+.footer {
+  background: #f4dfda;
+  text-align: center;
+  padding: 45px 20px;
+  font-size: 12px;
+  line-height: 2;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:500px) {
+  .letter { padding: 25px; }
+  section { padding: 70px 18px; }
+  .corner-flower { font-size: 30px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- DECORATION -->
+<div id="decoration-layer"></div>
+
+<div class="corner-flower corner-left">🌷</div>
+<div class="corner-flower corner-right">🌸</div>
+
+<!-- OPENING -->
+<div class="hero">
+
+  <div class="small">
+    a little website for someone special
+  </div>
+
+  <div class="heart">♡</div>
+
+  <h1>Our 3rd<br>Monthsary</h1>
+
+  <p>
+    Three months, countless memories,
+    and one person I keep choosing.
+    This little corner of the internet is for you.
+  </p>
+
+  <button class="main-btn" onclick="goToLetter()">
+    Open your little gift ♡
+  </button>
+
+  <p style="margin-top:35px;font-size:11px;letter-spacing:2px">
+    MADE WITH LOVE · JUST FOR YOU
+  </p>
+
+</div>
+
+<!-- LETTER -->
+<section id="letter">
+
+  <div class="small">chapter three</div>
+
+  <div class="section-title">
+    Dear, my favorite person.
+  </div>
+
+  <div class="subtitle">
+    a letter written from my little heart ♡
+  </div>
+
+  <div class="letter">
+
+    <h3>Happy 3rd Monthsary!</h3>
+
+    Happy three months, sayang. ♡
+
+    <br><br>
+
+    nggak terasa ya, kita sudah sampai di bulan ketiga.
+    rasanya banyak sekali hal yang sudah kita lewati
+    selama tiga bulan ini. Mulai dari hal-hal kecil
+    yang bikin bahagia, obrolan random, sampai
+    perdebatan kecil yang terkadang nggak ada habisnya.
+
+    <br><br>
+
+    aku tahu aku bukan seseorang yang selalu mudah
+    untuk dihadapi. Kadang aku egois, suka ngambek,
+    terlalu banyak maunya, dan mungkin ada sikapku
+    yang tanpa sadar bikin kamu capek.
+    maaf ya kalau selama ini aku masih sering
+    kurang memahami kamu.
+
+    <br><br>
+
+    tapi satu hal yang ingin kamu tahu:
+    aku benar-benar bersyukur bisa mengenal kamu.
+    terima kasih sudah menjadi bagian dari hari-hariku,
+    sudah mau bertahan, mendengarkan cerita-ceritaku,
+    dan menemani aku sejauh ini.
+
+    <br><br>
+
+    aku nggak berharap hubungan kita selalu sempurna.
+    aku cuma berharap kita selalu punya alasan
+    untuk saling memahami, memperbaiki diri,
+    dan memilih satu sama lain meskipun
+    ada hari-hari yang nggak mudah.
+
+    <br><br>
+
+    semoga bulan-bulan berikutnya punya lebih banyak
+    cerita indah untuk kita simpan.
+    let's make more memories together, okay?
+
+    <br><br>
+
+    i love having you in my little universe.
+    thank you for these three months.
+
+    <div class="signature">
+      With all my love, ♡
+    </div>
+
+  </div>
+</section>
+
+<!-- GAME -->
+<section class="game-section">
+
+  <div class="small">a tiny little game</div>
+
+  <div class="section-title">
+    Catch My Love!
+  </div>
+
+  <div class="subtitle">
+    Collect 5 hearts to unlock a secret message.
+  </div>
+
+  <div class="game-box">
+
+    <p>Tap the hearts before they disappear! ♡</p>
+
+    <div class="score">
+      Hearts collected:
+      <span id="score">0</span>/5
+    </div>
+
+    <div class="play-area" id="playArea"></div>
+
+    <button class="main-btn" onclick="startGame()">
+      Start playing ♡
+    </button>
+
+    <div class="secret" id="secret">
+
+      <h3>YOU DID IT! ♡</h3>
+
+      <p>
+        Congratulations,pupu nyenyo nyenyo!
+
+        <br><br>
+
+        If I could collect every little happy moment
+        in this world, I would collect all of them
+        just to spend them with you.
+
+        <br><br>
+
+        You're my favorite notification,
+        my favorite hello, and my favorite person.
+
+        <br><br>
+
+        Here's to us. Always. ♡
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section class="music-section">
+
+  <div class="small">our little soundtrack</div>
+
+  <div class="section-title">
+    A song for you.
+  </div>
+
+  <div class="subtitle">
+    Because some feelings sound better in music.
+  </div>
+
+  <div class="music-card">
+
+    <div class="music-icon">🎧</div>
+
+    <h3>Kekal</h3>
+
+    <p>Nadin Amizah · A song for us ♡</p>
+
+    <iframe
+      src="https://open.spotify.com/embed/track/04IXeEjiQ4kdS7JJF9pjxT?utm_source=generator"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+
+    <p style="margin-top:15px">
+      Listen while reading this little letter.
+    </p>
+
+  </div>
+</section>
+
+<!-- ENDING -->
+<div class="footer">
+
+  <div style="font-size:30px">♡</div>
+
+  <h2 style="font-family:'DM Serif Display';font-weight:normal">
+    To more months with you.
+  </h2>
+
+  <p>
+    Three months down, more memories to go.
+    <br>
+    I choose you, again and again.
+  </p>
+
+  <p style="margin-top:25px">
+    made with love · 2026
+  </p>
+
+</div>
+
+<script>
+
+// SCROLL TO LETTER
+function goToLetter() {
+  document.getElementById("letter").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+
+// FLOATING FLOWERS & HEARTS
+const decorations = [
+  "♡", "♥", "💗", "🌸",
+  "🌷", "🌼", "🌺", "✿"
+];
+
+function createDecoration() {
+
+  const layer = document.getElementById("decoration-layer");
+  const item = document.createElement("span");
+
+  item.className = "floating-decoration";
+
+  item.innerText =
+    decorations[Math.floor(Math.random() * decorations.length)];
+
+  item.style.left = Math.random() * 100 + "vw";
+  item.style.fontSize = (15 + Math.random() * 25) + "px";
+  item.style.animationDuration = (6 + Math.random() * 6) + "s";
+
+  layer.appendChild(item);
+
+  setTimeout(() => item.remove(), 12000);
+}
+
+setInterval(createDecoration, 650);
+
+
+// FALLING FLOWER PETALS
+function createPetal() {
+
+  const layer = document.getElementById("decoration-layer");
+  const petal = document.createElement("span");
+
+  petal.className = "petal";
+
+  petal.innerText = ["🌸", "🌷", "✿"][
+    Math.floor(Math.random() * 3)
+  ];
+
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.fontSize = (12 + Math.random() * 18) + "px";
+  petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  layer.appendChild(petal);
+
+  setTimeout(() => petal.remove(), 10000);
+}
+
+setInterval(createPetal, 1400);
+
+
+// MINI GAME
+let score = 0;
+let gameInterval;
+let gameRunning = false;
+
+function startGame() {
+
+  if (gameRunning) return;
+
+  score = 0;
+  gameRunning = true;
+
+  document.getElementById("score").innerText = score;
+  document.getElementById("secret").style.display = "none";
+
+  const area = document.getElementById("playArea");
+  area.innerHTML = "";
+
+  spawnHeart();
+
+  gameInterval = setInterval(() => {
+
+    if (score >= 5) {
+      clearInterval(gameInterval);
+      return;
+    }
+
+    spawnHeart();
+
+  }, 1100);
+}
+
+
+function spawnHeart() {
+
+  if (!gameRunning) return;
+
+  const area = document.getElementById("playArea");
+  const heart = document.createElement("span");
+
+  heart.className = "love";
+  heart.innerText = "💗";
+
+  heart.style.left = Math.random() * 85 + "%";
+  heart.style.top = Math.random() * 75 + "%";
+
+  heart.onclick = function() {
+
+    if (!gameRunning) return;
+
+    score++;
+
+    document.getElementById("score").innerText = score;
+
+    heart.remove();
+
+    if (score >= 5) {
+
+      gameRunning = false;
+
+      clearInterval(gameInterval);
+
+      document.getElementById("secret").style.display = "block";
+
+      area.innerHTML = "💗 💗 💗 💗 💗";
+
+      document.getElementById("secret").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+    }
+  };
+
+  area.appendChild(heart);
+
+  setTimeout(() => {
+    if (heart.parentNode) heart.remove();
+  }, 2200);
+}
+
+</script>
+
+</body>
+</html>
